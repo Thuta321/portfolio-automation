@@ -1,0 +1,20 @@
+ticker,name,category,broker,quantity,avg_cost,price_ticker,price_source,currency
+MGEF2,MANULIFE GLOBAL EQUITY FUND (MGEF2),Mutual fund / Unit trust,Manulife,12479.87,1.1099,MGEF2,manual,SGD
+MGTE2,MANULIFE GLOBAL TECHNOLOGY FUND (MGTE2),Mutual fund / Unit trust,Manulife,5461.14,1.2225,MGTE2,manual,SGD
+VOO,Vanguard S&P 500 ETF,ETF,Syfe,26.0527,483.09,VOO,yahoo,USD
+GSD,SPDR Gold Shares,Gold / Commodity,Syfe,28,489.96,GSD.SI,yahoo,SGD
+5TP,CNMC Goldmine Holdings Limited,Gold / Commodity,Syfe,8200,1.134,5TP.SI,yahoo,SGD
+URA,Global X Uranium ETF,ETF,Syfe,132,32.73,URA,yahoo,USD
+IBIT,iShares Bitcoin Trust ETF,ETF,Syfe,25,26,IBIT,yahoo,USD
+NIO,NIO Inc,Stock,Syfe,173,5.8,NIO,yahoo,USD
+GRAB,Grab Holdings Limited,Stock,Syfe,120,3.4,GRAB,yahoo,USD
+5E2,Seatrium Limited,Stock,Syfe,115,1.586,5E2.SI,yahoo,SGD
+CASH-USD,Cash in USD,Cash,Syfe,4478,1,CASH-USD,manual,USD
+IB01,iShares $ Treasury Bond 0-1yr UCITS ETF USD (Acc),Bond,IBKR,384,119.68,IB01.L,yahoo,USD
+ACWD,SPDR MSCI ACWI UCITS ETF,ETF,IBKR,41.5556,298.0629,ACWD.L,yahoo,USD
+CNDX,iShares Nasdaq 100 UCITS ETF,ETF,IBKR,3.5204,1464.8,CNDX.L,yahoo,USD
+IXN,iShares Global Tech ETF,ETF,IBKR,20,121.02,IXN,yahoo,USD
+STX,Seagate Technology Holdings plc,Stock,ETRADE,45,740,STX,yahoo,USD
+ALGO,Algorand,Crypto,Binance,400720.76,0.25,algorand,coingecko,USD
+CASH-SGD,Cash in SGD,Cash,Bank,14722,1,CASH-SGD,manual,SGD
+

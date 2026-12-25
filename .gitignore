@@ -1,0 +1,18 @@
+# Python bytecode - generated every time you run a .py file, never commit it
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# macOS / Windows system files
+.DS_Store
+Thumbs.db
+
+!holdings.csv
+!manual_prices.csv
+!daily_snapshot.csv
+!dashboard.xlsx
+!docs/index.html

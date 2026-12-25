@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>My Portfolio</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:32px auto;padding:0 16px;color:#1a1a1a;line-height:1.5}
+.muted{color:#666;font-size:.85em} .num{text-align:right;white-space:nowrap}
+h1{margin-bottom:0} h2{margin-top:32px}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.card{border:1px solid #ddd;border-radius:10px;padding:12px 16px;flex:1;min-width:140px}
+.card .big{font-size:1.5em;font-weight:700} .up{color:#0a7a2f} .down{color:#b00020}
+table{width:100%;border-collapse:collapse} th,td{padding:8px 6px;border-bottom:1px solid #eee;text-align:left} th{color:#666;font-size:.85em}
+.chart{width:100%;height:auto} .chart-label{font-size:11px;fill:#666}
+.brow{display:flex;align-items:center;gap:10px;margin:6px 0} .blabel{width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbar{flex:1;background:#e8eef4;border-radius:4px;height:14px} .bbar span{display:block;background:#1f4e79;height:14px;border-radius:4px} .bval{width:90px;text-align:right;font-weight:600;white-space:nowrap}
+.toggle{display:inline-flex;border:1px solid #ccc;border-radius:8px;overflow:hidden;margin:4px 0 12px}
+.toggle button{border:0;background:#fff;color:#1a1a1a;padding:6px 14px;font-size:.9em;cursor:pointer}
+.toggle button.active{background:#1f4e79;color:#fff;font-weight:600}
+.dl{border:1px solid #1f4e79;background:#fff;color:#1f4e79;border-radius:8px;padding:6px 12px;font-size:.9em;cursor:pointer;margin-top:10px}
+.dl:hover{background:#e8eef4}
+footer{margin-top:32px;color:#666;font-size:.85em}
+@media (prefers-color-scheme: dark){
+body{background:#121212;color:#e8e8e8}
+.muted{color:#999} .card{border-color:#333;background:#1a1a1a}
+th,td{border-bottom-color:#2a2a2a} th{color:#999}
+.bbar{background:#2a3440} .bbar span{background:#6ea8d8}
+.up{color:#4ade80} .down{color:#f87171}
+.chart polyline{stroke:#6ea8d8} .chart-label{fill:#999}
+.toggle{border-color:#444} .toggle button{background:#1a1a1a;color:#e8e8e8} .toggle button.active{background:#6ea8d8;color:#121212}
+.dl{border-color:#6ea8d8;background:#1a1a1a;color:#6ea8d8} .dl:hover{background:#2a3440}
+footer{color:#999}
+}
+</style></head><body>
+<h1>My Portfolio</h1>
+<p class="muted">Updated 2026-12-25 15:12 Malay Peninsula Standard Time · Base currency USD · Prices are latest closes, not live. Not investment advice.</p>
+<div class="cards">
+<div class="card">Total value<div class="big">$210,275.52</div></div>
+<div class="card">Total cost<div class="big">$267,855.93</div></div>
+<div class="card">Unrealised P/L<div class="big down">$-57,580.41 (-21.5%)</div></div>
+</div>
+
+<h2>By category</h2>
+<div class="toggle" data-chart="cat-chart"><button class="active" onclick="setMode('cat-chart','pct',this)">%</button><button onclick="setMode('cat-chart','dollar',this)">$</button></div>
+<div id="cat-chart" data-max-value="47293.44" data-max-pct="22.5">
+<div class=brow data-value="47293.44" data-pct="22.5"><span class=blabel>Bond</span><span class=bbar><span style='width:100.0%'></span></span><span class=bval>22.5%</span></div>
+<div class=brow data-value="44096.92" data-pct="21.0"><span class=blabel>Crypto</span><span class=bbar><span style='width:93.3%'></span></span><span class=bval>21.0%</span></div>
+<div class=brow data-value="43390.17" data-pct="20.6"><span class=blabel>ETF</span><span class=bbar><span style='width:91.6%'></span></span><span class=bval>20.6%</span></div>
+<div class=brow data-value="27963.17" data-pct="13.3"><span class=blabel>Stock</span><span class=bbar><span style='width:59.1%'></span></span><span class=bval>13.3%</span></div>
+<div class=brow data-value="16541.43" data-pct="7.9"><span class=blabel>Mutual fund / Unit trust</span><span class=bbar><span style='width:35.1%'></span></span><span class=bval>7.9%</span></div>
+<div class=brow data-value="15814.82" data-pct="7.5"><span class=blabel>Cash</span><span class=bbar><span style='width:33.3%'></span></span><span class=bval>7.5%</span></div>
+<div class=brow data-value="15175.57" data-pct="7.2"><span class=blabel>Gold / Commodity</span><span class=bbar><span style='width:32.0%'></span></span><span class=bval>7.2%</span></div>
+</div>
+<p class="muted">Total $210,275.52 · 100.0%</p>
+<button class="dl" onclick="downloadCSV('category')">Download CSV</button>
+
+<h2>By ticker</h2>
+<div class="toggle" data-chart="ticker-chart"><button class="active" onclick="setMode('ticker-chart','pct',this)">%</button><button onclick="setMode('ticker-chart','dollar',this)">$</button></div>
+<div id="ticker-chart" data-max-value="47293.44" data-max-pct="22.5">
+<div class=brow data-value="47293.44" data-pct="22.5"><span class=blabel>IB01 <span class=muted>Bond · IBKR</span></span><span class=bbar><span style='width:100.0%'></span></span><span class=bval>22.5%</span></div>
+<div class=brow data-value="44096.92" data-pct="21.0"><span class=blabel>ALGO <span class=muted>Crypto · Binance</span></span><span class=bbar><span style='width:93.3%'></span></span><span class=bval>21.0%</span></div>
+<div class=brow data-value="27046.35" data-pct="12.9"><span class=blabel>STX <span class=muted>Stock · ETRADE</span></span><span class=bbar><span style='width:57.3%'></span></span><span class=bval>12.9%</span></div>
+<div class=brow data-value="17733.55" data-pct="8.4"><span class=blabel>VOO <span class=muted>ETF · Syfe</span></span><span class=bbar><span style='width:37.3%'></span></span><span class=bval>8.4%</span></div>
+<div class=brow data-value="12868.94" data-pct="6.1"><span class=blabel>ACWD <span class=muted>ETF · IBKR</span></span><span class=bbar><span style='width:27.1%'></span></span><span class=bval>6.1%</span></div>
+<div class=brow data-value="11336.82" data-pct="5.4"><span class=blabel>CASH-SGD <span class=muted>Cash · Bank</span></span><span class=bbar><span style='width:24.0%'></span></span><span class=bval>5.4%</span></div>
+<div class=brow data-value="11202.67" data-pct="5.3"><span class=blabel>MGEF2 <span class=muted>Mutual fund / Unit trust · Manulife</span></span><span class=bbar><span style='width:23.6%'></span></span><span class=bval>5.3%</span></div>
+<div class=brow data-value="9271.52" data-pct="4.4"><span class=blabel>GSD <span class=muted>Gold / Commodity · Syfe</span></span><span class=bbar><span style='width:19.6%'></span></span><span class=bval>4.4%</span></div>
+<div class=brow data-value="5904.05" data-pct="2.8"><span class=blabel>5TP <span class=muted>Gold / Commodity · Syfe</span></span><span class=bbar><span style='width:12.4%'></span></span><span class=bval>2.8%</span></div>
+<div class=brow data-value="5601.66" data-pct="2.7"><span class=blabel>CNDX <span class=muted>ETF · IBKR</span></span><span class=bbar><span style='width:12.0%'></span></span><span class=bval>2.7%</span></div>
+<div class=brow data-value="5338.76" data-pct="2.5"><span class=blabel>MGTE2 <span class=muted>Mutual fund / Unit trust · Manulife</span></span><span class=bbar><span style='width:11.1%'></span></span><span class=bval>2.5%</span></div>
+<div class=brow data-value="4478.00" data-pct="2.1"><span class=blabel>CASH-USD <span class=muted>Cash · Syfe</span></span><span class=bbar><span style='width:9.3%'></span></span><span class=bval>2.1%</span></div>
+<div class=brow data-value="4053.72" data-pct="1.9"><span class=blabel>URA <span class=muted>ETF · Syfe</span></span><span class=bbar><span style='width:8.4%'></span></span><span class=bval>1.9%</span></div>
+<div class=brow data-value="2429.80" data-pct="1.2"><span class=blabel>IXN <span class=muted>ETF · IBKR</span></span><span class=bbar><span style='width:5.3%'></span></span><span class=bval>1.2%</span></div>
+<div class=brow data-value="702.50" data-pct="0.3"><span class=blabel>IBIT <span class=muted>ETF · Syfe</span></span><span class=bbar><span style='width:1.3%'></span></span><span class=bval>0.3%</span></div>
+<div class=brow data-value="460.18" data-pct="0.2"><span class=blabel>NIO <span class=muted>Stock · Syfe</span></span><span class=bbar><span style='width:0.9%'></span></span><span class=bval>0.2%</span></div>
+<div class=brow data-value="330.00" data-pct="0.2"><span class=blabel>GRAB <span class=muted>Stock · Syfe</span></span><span class=bbar><span style='width:0.9%'></span></span><span class=bval>0.2%</span></div>
+<div class=brow data-value="126.64" data-pct="0.1"><span class=blabel>5E2 <span class=muted>Stock · Syfe</span></span><span class=bbar><span style='width:0.4%'></span></span><span class=bval>0.1%</span></div>
+</div>
+<button class="dl" onclick="downloadCSV('ticker')">Download CSV</button>
+
+<h2>By broker</h2>
+<div class="toggle" data-chart="broker-chart"><button class="active" onclick="setMode('broker-chart','pct',this)">%</button><button onclick="setMode('broker-chart','dollar',this)">$</button></div>
+<div id="broker-chart" data-max-value="68193.84" data-max-pct="32.4">
+<div class=brow data-value="68193.84" data-pct="32.4"><span class=blabel>IBKR <span class=muted>4 holdings</span></span><span class=bbar><span style='width:100.0%'></span></span><span class=bval>32.4%</span></div>
+<div class=brow data-value="44096.92" data-pct="21.0"><span class=blabel>Binance <span class=muted>1 holding</span></span><span class=bbar><span style='width:64.8%'></span></span><span class=bval>21.0%</span></div>
+<div class=brow data-value="43060.16" data-pct="20.5"><span class=blabel>Syfe <span class=muted>9 holdings</span></span><span class=bbar><span style='width:63.3%'></span></span><span class=bval>20.5%</span></div>
+<div class=brow data-value="27046.35" data-pct="12.8"><span class=blabel>ETRADE <span class=muted>1 holding</span></span><span class=bbar><span style='width:39.5%'></span></span><span class=bval>12.8%</span></div>
+<div class=brow data-value="16541.43" data-pct="7.9"><span class=blabel>Manulife <span class=muted>2 holdings</span></span><span class=bbar><span style='width:24.4%'></span></span><span class=bval>7.9%</span></div>
+<div class=brow data-value="11336.82" data-pct="5.4"><span class=blabel>Bank <span class=muted>1 holding</span></span><span class=bbar><span style='width:16.7%'></span></span><span class=bval>5.4%</span></div>
+</div>
+<button class="dl" onclick="downloadCSV('broker')">Download CSV</button>
+
+
+<h2>Daily history</h2>
+<table><tr><th>Date</th><th class=num>Total</th><th class=num>ETF</th><th class=num>Crypto</th><th class=num>Cash</th><th class=num>Gold</th><th class=num>Mutual fund</th></tr><tr><td>2026-12-25</td><td class=num>$210,800.82</td><td class=num>$43,390.17</td><td class=num>$44,625.87</td><td class=num>$15,813.86</td><td class=num>$15,174.29</td><td class=num>$16,540.03</td></tr></table>
+<footer>Built by portfolio.py + generate_site.py. Holdings are in holdings.csv — edit that file, not this page.</footer>
+
+<script>
+const CAT_DATA = [{"category": "Bond", "value_usd": 47293.44, "pct_of_total": 22.5}, {"category": "Crypto", "value_usd": 44096.92, "pct_of_total": 21.0}, {"category": "ETF", "value_usd": 43390.17, "pct_of_total": 20.6}, {"category": "Stock", "value_usd": 27963.17, "pct_of_total": 13.3}, {"category": "Mutual fund / Unit trust", "value_usd": 16541.43, "pct_of_total": 7.9}, {"category": "Cash", "value_usd": 15814.82, "pct_of_total": 7.5}, {"category": "Gold / Commodity", "value_usd": 15175.57, "pct_of_total": 7.2}];
+const TICKER_DATA = [{"ticker": "IB01", "name": "iShares $ Treasury Bond 0-1yr UCITS ETF USD (Acc)", "category": "Bond", "broker": "IBKR", "quantity": 384.0, "avg_cost_usd": 119.68, "price_usd": 123.16, "value_usd": 47293.44, "pct_of_total": 22.5, "cost_usd": 45957.12, "unrealised_pnl_usd": 1336.32, "pnl_pct_from_avg": 2.9}, {"ticker": "ALGO", "name": "Algorand", "category": "Crypto", "broker": "Binance", "quantity": 400720.76, "avg_cost_usd": 0.25, "price_usd": 0.11, "value_usd": 44096.92, "pct_of_total": 21.0, "cost_usd": 100180.19, "unrealised_pnl_usd": -56083.27, "pnl_pct_from_avg": -56.0}, {"ticker": "STX", "name": "Seagate Technology Holdings plc", "category": "Stock", "broker": "ETRADE", "quantity": 45.0, "avg_cost_usd": 740.0, "price_usd": 601.03, "value_usd": 27046.35, "pct_of_total": 12.9, "cost_usd": 33300.0, "unrealised_pnl_usd": -6253.65, "pnl_pct_from_avg": -18.8}, {"ticker": "VOO", "name": "Vanguard S&P 500 ETF", "category": "ETF", "broker": "Syfe", "quantity": 26.0527, "avg_cost_usd": 483.09, "price_usd": 680.68, "value_usd": 17733.55, "pct_of_total": 8.4, "cost_usd": 12585.8, "unrealised_pnl_usd": 5147.75, "pnl_pct_from_avg": 40.9}, {"ticker": "ACWD", "name": "SPDR MSCI ACWI UCITS ETF", "category": "ETF", "broker": "IBKR", "quantity": 41.5556, "avg_cost_usd": 298.0629, "price_usd": 309.68, "value_usd": 12868.94, "pct_of_total": 6.1, "cost_usd": 12386.18, "unrealised_pnl_usd": 482.76, "pnl_pct_from_avg": 3.9}, {"ticker": "CASH-SGD", "name": "Cash in SGD", "category": "Cash", "broker": "Bank", "quantity": 14722.0, "avg_cost_usd": 0.7701, "price_usd": 0.7701, "value_usd": 11336.82, "pct_of_total": 5.4, "cost_usd": 11336.82, "unrealised_pnl_usd": 0.0, "pnl_pct_from_avg": 0.0}, {"ticker": "MGEF2", "name": "MANULIFE GLOBAL EQUITY FUND (MGEF2)", "category": "Mutual fund / Unit trust", "broker": "Manulife", "quantity": 12479.87, "avg_cost_usd": 0.8547, "price_usd": 0.8977, "value_usd": 11202.67, "pct_of_total": 5.3, "cost_usd": 10666.42, "unrealised_pnl_usd": 536.25, "pnl_pct_from_avg": 5.0}, {"ticker": "GSD", "name": "SPDR Gold Shares", "category": "Gold / Commodity", "broker": "Syfe", "quantity": 28.0, "avg_cost_usd": 377.2986, "price_usd": 331.1258, "value_usd": 9271.52, "pct_of_total": 4.4, "cost_usd": 10564.36, "unrealised_pnl_usd": -1292.84, "pnl_pct_from_avg": -12.2}, {"ticker": "5TP", "name": "CNMC Goldmine Holdings Limited", "category": "Gold / Commodity", "broker": "Syfe", "quantity": 8200.0, "avg_cost_usd": 0.8732, "price_usd": 0.72, "value_usd": 5904.05, "pct_of_total": 2.8, "cost_usd": 7160.63, "unrealised_pnl_usd": -1256.58, "pnl_pct_from_avg": -17.5}, {"ticker": "CNDX", "name": "iShares Nasdaq 100 UCITS ETF", "category": "ETF", "broker": "IBKR", "quantity": 3.5204, "avg_cost_usd": 1464.8, "price_usd": 1591.2, "value_usd": 5601.66, "pct_of_total": 2.7, "cost_usd": 5156.68, "unrealised_pnl_usd": 444.98, "pnl_pct_from_avg": 8.6}, {"ticker": "MGTE2", "name": "MANULIFE GLOBAL TECHNOLOGY FUND (MGTE2)", "category": "Mutual fund / Unit trust", "broker": "Manulife", "quantity": 5461.14, "avg_cost_usd": 0.9414, "price_usd": 0.9776, "value_usd": 5338.76, "pct_of_total": 2.5, "cost_usd": 5141.11, "unrealised_pnl_usd": 197.65, "pnl_pct_from_avg": 3.8}, {"ticker": "CASH-USD", "name": "Cash in USD", "category": "Cash", "broker": "Syfe", "quantity": 4478.0, "avg_cost_usd": 1.0, "price_usd": 1.0, "value_usd": 4478.0, "pct_of_total": 2.1, "cost_usd": 4478.0, "unrealised_pnl_usd": 0.0, "pnl_pct_from_avg": 0.0}, {"ticker": "URA", "name": "Global X Uranium ETF", "category": "ETF", "broker": "Syfe", "quantity": 132.0, "avg_cost_usd": 32.73, "price_usd": 30.71, "value_usd": 4053.72, "pct_of_total": 1.9, "cost_usd": 4320.36, "unrealised_pnl_usd": -266.64, "pnl_pct_from_avg": -6.2}, {"ticker": "IXN", "name": "iShares Global Tech ETF", "category": "ETF", "broker": "IBKR", "quantity": 20.0, "avg_cost_usd": 121.02, "price_usd": 121.49, "value_usd": 2429.8, "pct_of_total": 1.2, "cost_usd": 2420.4, "unrealised_pnl_usd": 9.4, "pnl_pct_from_avg": 0.4}, {"ticker": "IBIT", "name": "iShares Bitcoin Trust ETF", "category": "ETF", "broker": "Syfe", "quantity": 25.0, "avg_cost_usd": 26.0, "price_usd": 28.1, "value_usd": 702.5, "pct_of_total": 0.3, "cost_usd": 650.0, "unrealised_pnl_usd": 52.5, "pnl_pct_from_avg": 8.1}, {"ticker": "NIO", "name": "NIO Inc", "category": "Stock", "broker": "Syfe", "quantity": 173.0, "avg_cost_usd": 5.8, "price_usd": 2.66, "value_usd": 460.18, "pct_of_total": 0.2, "cost_usd": 1003.4, "unrealised_pnl_usd": -543.22, "pnl_pct_from_avg": -54.1}, {"ticker": "GRAB", "name": "Grab Holdings Limited", "category": "Stock", "broker": "Syfe", "quantity": 120.0, "avg_cost_usd": 3.4, "price_usd": 2.75, "value_usd": 330.0, "pct_of_total": 0.2, "cost_usd": 408.0, "unrealised_pnl_usd": -78.0, "pnl_pct_from_avg": -19.1}, {"ticker": "5E2", "name": "Seatrium Limited", "category": "Stock", "broker": "Syfe", "quantity": 115.0, "avg_cost_usd": 1.2213, "price_usd": 1.1012, "value_usd": 126.64, "pct_of_total": 0.1, "cost_usd": 140.45, "unrealised_pnl_usd": -13.81, "pnl_pct_from_avg": -9.8}];
+const BROKER_DATA = [{"broker": "IBKR", "value_usd": 68193.84, "pct_of_total": 32.4, "holdings_count": 4}, {"broker": "Binance", "value_usd": 44096.92, "pct_of_total": 21.0, "holdings_count": 1}, {"broker": "Syfe", "value_usd": 43060.16, "pct_of_total": 20.5, "holdings_count": 9}, {"broker": "ETRADE", "value_usd": 27046.35, "pct_of_total": 12.8, "holdings_count": 1}, {"broker": "Manulife", "value_usd": 16541.43, "pct_of_total": 7.9, "holdings_count": 2}, {"broker": "Bank", "value_usd": 11336.82, "pct_of_total": 5.4, "holdings_count": 1}];
+function setMode(chartId, mode, btn){
+  var chart=document.getElementById(chartId);
+  var maxVal=parseFloat(chart.dataset.maxValue);
+  var maxPct=parseFloat(chart.dataset.maxPct);
+  chart.querySelectorAll('.brow').forEach(function(row){
+    var val=parseFloat(row.dataset.value);
+    var pct=parseFloat(row.dataset.pct);
+    var label=row.querySelector('.bval');
+    var bar=row.querySelector('.bbar span');
+    if(mode==='dollar'){
+      label.textContent='$'+val.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+      bar.style.width=(maxVal?val/maxVal*100:0)+'%';
+    } else {
+      label.textContent=pct.toFixed(1)+'%';
+      bar.style.width=(maxPct?pct/maxPct*100:0)+'%';
+    }
+  });
+  document.querySelectorAll('.toggle[data-chart="'+chartId+'"] button').forEach(function(b){b.classList.remove('active');});
+  if(btn) btn.classList.add('active');
+}
+function csvCell(v){ v=String(v==null?'':v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function downloadCSV(kind){
+  var data, headers, filename;
+  if(kind==='category'){ data=CAT_DATA; headers=['category','value_usd','pct_of_total']; filename='by-category.csv'; }
+  else if(kind==='broker'){ data=BROKER_DATA; headers=['broker','value_usd','pct_of_total','holdings_count']; filename='by-broker.csv'; }
+  else { data=TICKER_DATA; headers=['ticker','name','category','broker','quantity','avg_cost_usd','price_usd','value_usd','pct_of_total','cost_usd','unrealised_pnl_usd','pnl_pct_from_avg']; filename='by-ticker.csv'; }
+  var lines=[headers.join(',')];
+  data.forEach(function(r){ lines.push(headers.map(function(h){return csvCell(r[h]);}).join(',')); });
+  var blob=new Blob([lines.join('\n')],{type:'text/csv'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+}
+</script>
+
+</body></html>
