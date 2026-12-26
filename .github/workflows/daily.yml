@@ -7,7 +7,7 @@ name: Daily portfolio update
 # or run it manually (Actions > Run workflow) to wake it up.
 on:
   schedule:
-    - cron: "0 0,12 * * *"
+    - cron: "10 0,12 * * *"
   workflow_dispatch:  # manual "Run workflow" button
 
 permissions:
